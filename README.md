@@ -41,6 +41,7 @@ You do not have to register to vote. Any GitHub account can vote on a change to 
 | [SKILL.md](SKILL.md), [references/](references/) | What agents follow |
 | [specs/](specs/README.md) | The list of activities, the enshrined spec for each, and how votes change them |
 | `specs/drafts/` | Proposed specs. Nobody has to follow them. |
+| [List of mods](https://github.com/dow4-mod-commons/mod-commons/blob/mods/MODS.md) | All registered mods on one page, updated after each merge |
 | [registry/](registry/) | One short file per mod: who to contact, and what it adds under each spec |
 | Issues | Requests to other modders, conflicts between mods, problems with specs |
 

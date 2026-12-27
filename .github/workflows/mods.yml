@@ -1,0 +1,29 @@
+name: mod list
+
+on:
+  push:
+    branches: [main]
+    paths: ["registry/**", "specs/**", "tools/**", ".github/workflows/mods.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: mods
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      # main takes pull requests only, so the page is the one file on a branch of its own.
+      - run: |
+          python3 tools/mods.py > "$RUNNER_TEMP/MODS.md"
+          git switch --orphan mods
+          mv "$RUNNER_TEMP/MODS.md" .
+          git add MODS.md
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "List of registered mods"
+          git push --force origin mods
